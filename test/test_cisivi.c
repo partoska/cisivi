@@ -111,7 +111,7 @@ written (CSCsv *csv, CSBuffer *buffer)
   return buffer->data;
 }
 
-static void
+static CSVoid
 compare (const CSCsv *a, const CSCsv *b)
 {
   CS_ASSERT_EQ (csRowCount (a), csRowCount (b));
@@ -129,7 +129,7 @@ compare (const CSCsv *a, const CSCsv *b)
  * Tests
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-static void
+static CSVoid
 testParse (void)
 {
   CSCsv *csv = csInit (CS_FHEADER);
@@ -163,7 +163,7 @@ testParse (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testFlagsAndEmpty (void)
 {
   CSCsv *csv = csInit (CS_FNONE);
@@ -199,7 +199,7 @@ testFlagsAndEmpty (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testMalformed (void)
 {
   static const struct
@@ -242,7 +242,7 @@ testMalformed (void)
     }
 }
 
-static void
+static CSVoid
 testAppendAndEdit (void)
 {
   CSCsv *csv = csInit (CS_FHEADER);
@@ -285,7 +285,7 @@ testAppendAndEdit (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testInsert (void)
 {
   CSCsv *csv = csInit (CS_FHEADER);
@@ -335,7 +335,7 @@ testInsert (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testWriting (void)
 {
   CSCsv *csv = csInit (CS_FNONE);
@@ -383,7 +383,7 @@ testWriting (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testWriteRow (void)
 {
   // Rows written alone match the document's own serialization, in its
@@ -433,7 +433,7 @@ testWriteRow (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testRoundTrips (void)
 {
   static const CSChar *const values[]
@@ -458,7 +458,7 @@ testRoundTrips (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testFiles (void)
 {
   // Written into the current directory, as every platform has one.
@@ -511,7 +511,7 @@ testFiles (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testRead (void)
 {
   // Small pieces, a BOM and a quoted line break split across them.
@@ -563,7 +563,7 @@ testRead (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testReadErrors (void)
 {
   CSCsv *csv = csInit (CS_FNONE);
@@ -598,7 +598,7 @@ testReadErrors (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testDelimiter (void)
 {
   CSCsv *csv = csInit (CS_FHEADER);
@@ -630,7 +630,7 @@ testDelimiter (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testNewline (void)
 {
   CSCsv *csv = csInit (CS_FNONE);
@@ -649,7 +649,7 @@ testNewline (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testRemove (void)
 {
   CSCsv *csv = csInit (CS_FHEADER);
@@ -681,7 +681,7 @@ testRemove (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testRemoveMany (void)
 {
   CSCsv *csv = csInit (CS_FHEADER);
@@ -727,7 +727,7 @@ testRemoveMany (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testColumns (void)
 {
   CSCsv *csv = csInit (CS_FHEADER | CS_FICASE);
@@ -776,7 +776,7 @@ testColumns (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testColumnInsert (void)
 {
   CSCsv *csv = csInit (CS_FHEADER);
@@ -822,7 +822,7 @@ testColumnInsert (void)
   csDestroy (csv);
 }
 
-static void
+static CSVoid
 testArguments (void)
 {
   csDestroy (NULL);

@@ -126,7 +126,7 @@ CSVoid *cscMemAlloc (CSSize count, CSSize size);
  *
  * @param ptr Block to release.
  */
-void cscMemFree (CSVoid *ptr);
+CSVoid cscMemFree (CSVoid *ptr);
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
  * Declarations - Streams
@@ -138,7 +138,7 @@ void cscMemFree (CSVoid *ptr);
  * mode, so they carry the same bytes as csSave() and other platforms, and
  * a console to the UTF-8 code page until exit, so it shows them as text.
  */
-void cscStreamInit (void);
+CSVoid cscStreamInit (void);
 
 /**
  * Reads standard input; a CSReadFn for csRead().
@@ -193,7 +193,7 @@ CSBool cscFlush (void);
  * @param fmt printf()-style format.
  * @param ... Arguments of fmt.
  */
-void cscError (const CSChar *fmt, ...) CS_PRINTF (1, 2);
+CSVoid cscError (const CSChar *fmt, ...) CS_PRINTF (1, 2);
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
  * Declarations - System errors

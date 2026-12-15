@@ -26,7 +26,7 @@
 #
 
 cmake_minimum_required(VERSION 3.20)
-project(cisivi VERSION 1.0.1 LANGUAGES C)
+project(cisivi VERSION 1.0.2 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -191,6 +191,10 @@ elseif(WIN32)
         set(CPACK_ARCH "x86")
     endif()
     set(CPACK_PACKAGE_FILE_NAME "cisivi_${PROJECT_VERSION}_windows_${CPACK_ARCH}")
+    # MSVC packages (libcisivi.lib) sit next to the MinGW ones (libcisivi.a).
+    if(MSVC)
+        string(APPEND CPACK_PACKAGE_FILE_NAME "_msvc")
+    endif()
     set(CPACK_PACKAGE_INSTALL_DIRECTORY "cisivi")
     set(CPACK_RESOURCE_FILE_WELCOME "${CMAKE_CURRENT_SOURCE_DIR}/assets/installer/WELCOME.windows.txt")
     set(CPACK_RESOURCE_FILE_README "${CMAKE_CURRENT_SOURCE_DIR}/assets/installer/README.windows.txt")

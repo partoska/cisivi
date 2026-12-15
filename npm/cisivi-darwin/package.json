@@ -1,6 +1,6 @@
 {
   "name": "@partoska/cisivi-darwin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "macOS (universal) native binary for @partoska/cisivi.",
   "os": [
     "darwin"

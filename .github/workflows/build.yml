@@ -235,6 +235,14 @@ jobs:
       - name: Run tests (static)
         shell: bash
         run: ctest --test-dir build -C Debug --output-on-failure
+      - name: Package (static, ZIP)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake --build build --config Release --parallel 1
+          cpack --config build/CPackConfig.cmake -C Release -G ZIP
+          files=$(cmake -E tar tf dist/*_msvc.zip)
+          grep -q 'lib/libcisivi.lib' <<< "$files"
       - name: Build and test (shared)
         shell: bash
         run: |

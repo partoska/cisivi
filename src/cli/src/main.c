@@ -166,13 +166,14 @@ typedef struct CSCOrder
  * Definitions - Private
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-static void
+static CSVoid
 cscLogo (void)
 {
-  cscPrint ("      _     _      _\n"
-            " ____(_)__ (_)  __(_)\n"
-            "/ __/ (_-</ / |/ / /\n"
-            "\\__/_/___/_/|___/_/\n"
+  cscPrint ("      _     _       _\n"
+            "  ___(_)___(_)_   _(_)\n"
+            " / __| / __| \\ \\ / / |\n"
+            "| (__| \\__ \\ |\\ V /| |\n"
+            " \\___|_|___/_| \\_/ |_|\n"
             "\n"
             "Cisivi v" CS_VERSION ", <https://lab.partoska.com/cisivi>\n"
             "Copyright (C) 2026 Fabrika Charvat s.r.o. All rights reserved.\n"
@@ -180,7 +181,7 @@ cscLogo (void)
             "\n");
 }
 
-static void
+static CSVoid
 cscUsage (void)
 {
   cscLogo ();
@@ -986,7 +987,7 @@ cscMatch (const CSCFilter *filter, const CSChar *value)
 }
 
 /* Sorts rows, stably: a bottom-up merge sort between rows and spare. */
-static void
+static CSVoid
 cscSort (CSSize *rows, CSSize *spare, CSSize count, CSCBefore before,
          const CSVoid *context)
 {
@@ -1136,7 +1137,7 @@ cscPosition (const CSCIndex *index, CSSize count)
 }
 
 /* Narrows the selected rows to what [ROWS] picks among them. */
-static void
+static CSVoid
 cscSlice (const CSCQuery *query, CSCSelection *selection)
 {
   CSSize count = selection->nrows;
@@ -1569,7 +1570,7 @@ cscPrintSelection (const CSCsv *csv, const CSCArgs *args,
   return cscPrintCsv (csv, args, selection);
 }
 
-static void
+static CSVoid
 cscSelectionFree (CSCSelection *selection)
 {
   cscMemFree (selection->rows);

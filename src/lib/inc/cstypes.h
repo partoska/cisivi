@@ -70,6 +70,11 @@ typedef va_list CSVaList;
 #define CS_UNUSED(x) ((void)(x))
 #define CS_COUNTOF(a) (sizeof (a) / sizeof ((a)[0]))
 
+/* Variable arguments of a function, kept in a CSVaList. */
+#define CS_VA_START(args, last) va_start (args, last)
+#define CS_VA_ARG(args, type) va_arg (args, type)
+#define CS_VA_END(args) va_end (args)
+
 #if defined(__GNUC__) || defined(__clang__)
 #define CS_PRINTF(fmt, args) __attribute__ ((format (printf, fmt, args)))
 #else

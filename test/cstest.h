@@ -51,7 +51,7 @@
 static CSInt csAssertions = 0;
 static CSInt csFailures = 0;
 
-static inline void
+static inline CSVoid
 csAssertImpl (CSBool cond, const CSChar *expr, const CSChar *file, CSInt line)
 {
   ++csAssertions;

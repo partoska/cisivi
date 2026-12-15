@@ -160,7 +160,7 @@ cscMemAlloc (CSSize count, CSSize size)
   return malloc (bytes > 0 ? bytes : 1);
 }
 
-void
+CSVoid
 cscMemFree (CSVoid *ptr)
 {
   free (ptr);
@@ -171,14 +171,14 @@ cscMemFree (CSVoid *ptr)
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 #ifdef _WIN32
-static void
+static CSVoid
 cscConsoleRestore (void)
 {
   SetConsoleOutputCP (cscConsolePage);
 }
 #endif
 
-void
+CSVoid
 cscStreamInit (void)
 {
 #ifdef _WIN32
@@ -238,13 +238,13 @@ cscFlush (void)
   return fflush (stdout) == 0 && !ferror (stdout);
 }
 
-void
+CSVoid
 cscError (const CSChar *fmt, ...)
 {
-  va_list args;
-  va_start (args, fmt);
+  CSVaList args;
+  CS_VA_START (args, fmt);
   vfprintf (stderr, fmt, args);
-  va_end (args);
+  CS_VA_END (args);
 }
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *

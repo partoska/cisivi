@@ -54,7 +54,7 @@ csMemRealloc (CSVoid *ptr, CSSize size)
   return realloc (ptr, size ? size : 1);
 }
 
-void
+CSVoid
 csMemFree (CSVoid *ptr)
 {
   free (ptr);
@@ -122,10 +122,10 @@ csStrDup (const CSChar *str, CSSize length)
 CSInt
 csStrFormat (CSChar *dst, CSSize size, const CSChar *fmt, ...)
 {
-  va_list args;
-  va_start (args, fmt);
+  CSVaList args;
+  CS_VA_START (args, fmt);
   CSInt n = vsnprintf (dst, size, fmt, args);
-  va_end (args);
+  CS_VA_END (args);
 
   return n;
 }

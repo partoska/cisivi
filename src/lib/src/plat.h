@@ -72,7 +72,7 @@ CSVoid *csMemRealloc (CSVoid *ptr, CSSize size);
  *
  * @param ptr Block to release.
  */
-void csMemFree (CSVoid *ptr);
+CSVoid csMemFree (CSVoid *ptr);
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
  * Declarations - Strings

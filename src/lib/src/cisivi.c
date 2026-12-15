@@ -72,7 +72,7 @@ typedef struct CSFileReader
  * Definitions - Errors
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-static void
+static CSVoid
 csSucceed (CSCsv *csv)
 {
   csv->error.status = CS_OK;
@@ -90,9 +90,9 @@ csFail (CSCsv *csv, CSStatus status, CSSize line, const CSChar *fmt, ...)
 {
   CSChar text[CS_ERROR_MAX];
   CSVaList args;
-  va_start (args, fmt);
+  CS_VA_START (args, fmt);
   csStrFormatV (text, sizeof (text), fmt, args);
-  va_end (args);
+  CS_VA_END (args);
 
   CSError *error = &csv->error;
   error->status = status;
@@ -168,7 +168,7 @@ csGrow (CSVoid **items, CSSize *capacity, CSSize needed, CSSize size)
   return CS_TRUE;
 }
 
-static void
+static CSVoid
 csRowFree (CSRow *row)
 {
   for (CSSize i = 0; i < row->count; ++i)
@@ -575,7 +575,7 @@ csInit (CSDword flags)
   return csv;
 }
 
-void
+CSVoid
 csDestroy (CSCsv *csv)
 {
   if (!csv)

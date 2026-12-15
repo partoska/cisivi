@@ -4,7 +4,7 @@
 
 # Cisivi
 
-[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/partoska/cisivi/releases/tag/v1.0.1)
+[![Version](https://img.shields.io/badge/version-1.0.2-blue.svg)](https://github.com/partoska/cisivi/releases/tag/v1.0.2)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.txt)
 [![Build](https://github.com/partoska/cisivi/actions/workflows/build.yml/badge.svg)](https://github.com/partoska/cisivi/actions/workflows/build.yml)
 [![npm](https://img.shields.io/npm/v/@partoska/cisivi.svg)](https://www.npmjs.com/package/@partoska/cisivi)
@@ -71,7 +71,9 @@ Every [GitHub release](https://github.com/partoska/cisivi/releases) ships a
 macOS `.pkg` installer, Linux `.deb` (amd64, arm64, armhf) and `.rpm` (amd64,
 arm64) packages, Windows `_setup.exe` (amd64, arm64) and `.msi` (amd64)
 installers, `.tar.gz` and `.zip` archives, bare binaries, and a `SHA256SUMS`
-file. The packages also hold `libcisivi` with its headers and pkg-config file.
+file. The packages also hold `libcisivi` with its headers and pkg-config file;
+for MSVC, `cisivi_<version>_windows_<arch>_msvc.zip` (amd64, arm64) holds
+`libcisivi.lib` (static, built with `/MD`) and the headers.
 For example, on Raspberry Pi OS (32-bit):
 
 ```bash
