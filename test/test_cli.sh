@@ -257,6 +257,10 @@ expect "emoji json" 0 "[
 expect "emoji table" 0 "smile 😀
 family 👨‍👩‍👧
 heart ❤️" sh -c "\"$CISIVI\" -t name \"$EMOJI\" | tail -n +3"
+expect "emoji query" 0 "busy, 🎉" "$CISIVI" -f "name=family 👨‍👩‍👧" mood "$EMOJI"
+cp "$EMOJI" "$TMP/žluť 日本 🎉.csv"
+expect "emoji set" 0 "" "$CISIVI" -w -s "Čau 日本 🎉" "[0].mood" "$TMP/žluť 日本 🎉.csv"
+expect "emoji set, read again" 0 "Čau 日本 🎉" "$CISIVI" "[0].mood" "$TMP/žluť 日本 🎉.csv"
 expect "exclusive formats" 2 "" "$CISIVI" -j -t . "$CREW"
 expect "null" 0 "Kirk|Spock|" sh -c "\"$CISIVI\" -0 '[:2].name' \"$CREW\" | tr '\\000' '|'"
 
@@ -376,9 +380,9 @@ expect "write json" 2 "" "$CISIVI" -w -j -s 1 age "$CREW"
 expect "write unwritable" 2 "" "$CISIVI" -w -s 1 age /
 
 expect "unknown option" 2 "" "$CISIVI" --nope
-expect "version" 0 "cisivi 1.1.0" "$CISIVI" --version
+expect "version" 0 "cisivi 1.1.1" "$CISIVI" --version
 expect "version, short" 0 "$("$CISIVI" --version)" "$CISIVI" -V
-expect "help banner" 0 "Cisivi v1.1.0, <https://lab.partoska.com/cisivi>
+expect "help banner" 0 "Cisivi v1.1.1, <https://lab.partoska.com/cisivi>
 Copyright (C) 2026 Fabrika Charvat s.r.o.
 Licensed under the MIT License." sh -c "\"$CISIVI\" --help | sed -n '8,10p'"
 

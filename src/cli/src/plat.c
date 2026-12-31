@@ -55,6 +55,53 @@ static CSDword cscConsolePage;
 #endif
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+ * Definitions - Program
+ * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+#ifdef _WIN32
+CSInt
+wmain (CSInt argc, wchar_t *wide[])
+{
+  CSChar **argv = calloc ((CSSize)argc + 1, sizeof (*argv));
+  CSBool ok = argv != NULL;
+  for (CSInt i = 0; ok && i < argc; ++i)
+    {
+      CSInt size
+          = WideCharToMultiByte (CP_UTF8, 0, wide[i], -1, NULL, 0, NULL, NULL);
+      argv[i] = size > 0 ? malloc ((CSSize)size) : NULL;
+      ok = argv[i]
+           && WideCharToMultiByte (CP_UTF8, 0, wide[i], -1, argv[i], size,
+                                   NULL, NULL)
+                  > 0;
+    }
+
+  CSInt result = 2;
+  if (ok)
+    {
+      result = cscMain (argc, argv);
+    }
+  else
+    {
+      cscError ("cisivi: cannot read the arguments\n");
+    }
+
+  for (CSInt i = 0; argv && i < argc; ++i)
+    {
+      free (argv[i]);
+    }
+  free (argv);
+
+  return result;
+}
+#else
+CSInt
+main (CSInt argc, CSChar *argv[])
+{
+  return cscMain (argc, argv);
+}
+#endif
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
  * Definitions - Strings
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 

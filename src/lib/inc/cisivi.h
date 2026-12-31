@@ -39,7 +39,7 @@
  * Macros
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-#define CS_VERSION "1.1.0"
+#define CS_VERSION "1.1.1"
 #define CS_ERROR_MAX (256)
 #define CS_READ_ERROR (~(CSSize)0)
 #define CS_COLUMN_NONE ((CSSize) - 1)
@@ -175,7 +175,7 @@ extern "C"
    * is CS_ESYNTAX; it and read failures leave the document unchanged.
    *
    * @param csv  Document to populate.
-   * @param path File to read.
+   * @param path File to read; UTF-8 on Windows too.
    * @return CS_OK on success, or a CS_E* error code.
    */
   CSStatus csLoad (CSCsv *csv, const CSChar *path);
@@ -229,7 +229,7 @@ extern "C"
    * it.
    *
    * @param csv  Document to serialize.
-   * @param path Destination file.
+   * @param path Destination file; UTF-8 on Windows too.
    * @return CS_OK on success, or a CS_E* error code.
    */
   CSStatus csSave (CSCsv *csv, const CSChar *path);

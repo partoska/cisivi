@@ -33,7 +33,7 @@
 # Project configuration.
 PROJECT = cisivi
 LIBRARY = cisivi
-VERSION = 1.1.0
+VERSION = 1.1.1
 PREFIX ?= /usr/local
 BINDIR ?= $(PREFIX)/bin
 LIBDIR ?= $(PREFIX)/lib
@@ -109,9 +109,12 @@ TEST_BINS = $(TESTBINDIR)/test_cisivi
 all: $(TARGET)
 
 # Executable, linked against the static library.
+# MinGW-w64 starts with wmain(), which gets the arguments in UTF-16, when told.
+CLI_LDFLAGS = $(if $(findstring -w64-,$(shell $(CC) -dumpmachine)),-municode)
+
 $(TARGET): $(CLI_OBJS) $(LIBTARGET)
 	@echo "Linking $(PROJECT)..."
-	$(CC) $(CLI_OBJS) $(LIBTARGET) -o $@ $(LDFLAGS)
+	$(CC) $(CLI_OBJS) $(LIBTARGET) -o $@ $(LDFLAGS) $(CLI_LDFLAGS)
 	@echo "Build complete: $@"
 
 $(LIBTARGET): $(LIB_OBJS)

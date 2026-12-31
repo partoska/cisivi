@@ -36,6 +36,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
 #include "plat.h"
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
@@ -143,6 +148,30 @@ csStrFormatV (CSChar *dst, CSSize size, const CSChar *fmt, CSVaList args)
 CSFile *
 csFileOpen (const CSChar *path, CSBool write)
 {
+#ifdef _WIN32
+  // fopen() reads a path in the ANSI code page, so UTF-8 names with
+  // characters beyond ASCII go through _wfopen(). A path that is not valid
+  // UTF-8 keeps the ANSI meaning.
+  CSInt length
+      = MultiByteToWideChar (CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, NULL, 0);
+  if (length > 0)
+    {
+      wchar_t *wide = csMemZalloc ((CSSize)length * sizeof (wchar_t));
+      if (!wide)
+        {
+          errno = ENOMEM;
+          return NULL;
+        }
+
+      MultiByteToWideChar (CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, wide,
+                           length);
+      FILE *file = _wfopen (wide, write ? L"wb" : L"rb");
+      csMemFree (wide);
+
+      return (CSFile *)file;
+    }
+#endif
+
   return (CSFile *)fopen (path, write ? "wb" : "rb");
 }
 

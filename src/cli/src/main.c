@@ -1951,7 +1951,7 @@ cscRun (const CSCArgs *args)
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 CSInt
-main (CSInt argc, CSChar *argv[])
+cscMain (CSInt argc, CSChar *argv[])
 {
   cscStreamInit ();
 

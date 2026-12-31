@@ -35,5 +35,9 @@ if(WIN32)
     configure_file(src/cisivi.rc.in "${CMAKE_CURRENT_BINARY_DIR}/cisivi.rc" @ONLY)
     target_sources(cisivi-cli PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/cisivi.rc")
 endif()
+if(MINGW)
+    # Starts with wmain(), which gets the arguments in UTF-16.
+    target_link_options(cisivi-cli PRIVATE -municode)
+endif()
 
 install(TARGETS cisivi-cli RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
