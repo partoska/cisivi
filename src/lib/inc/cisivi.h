@@ -1,6 +1,6 @@
 /*
  * Cisivi Library - Small, minimal CSV reader and writer.
- * Copyright (C) 2026 Fabrika Charvat s.r.o. All rights reserved.
+ * Copyright (C) 2026 Fabrika Charvat s.r.o.
  * Developed by Partoska Laboratory team, <https://lab.partoska.com>
  *
  * MIT License
@@ -39,7 +39,7 @@
  * Macros
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-#define CS_VERSION "1.0.2"
+#define CS_VERSION "1.1.0"
 #define CS_ERROR_MAX (256)
 #define CS_READ_ERROR (~(CSSize)0)
 #define CS_COLUMN_NONE ((CSSize) - 1)

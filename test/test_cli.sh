@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # Cisivi - Small, minimal CSV library and query tool.
-# Copyright (C) 2026 Fabrika Charvat s.r.o. All rights reserved.
+# Copyright (C) 2026 Fabrika Charvat s.r.o.
 # Developed by Partoska Laboratory team, <https://lab.partoska.com>
 #
 # MIT License
@@ -376,10 +376,11 @@ expect "write json" 2 "" "$CISIVI" -w -j -s 1 age "$CREW"
 expect "write unwritable" 2 "" "$CISIVI" -w -s 1 age /
 
 expect "unknown option" 2 "" "$CISIVI" --nope
-expect "version" 0 "cisivi 1.0.2" "$CISIVI" --version
-expect "help banner" 0 "Cisivi v1.0.2, <https://lab.partoska.com/cisivi>
-Copyright (C) 2026 Fabrika Charvat s.r.o. All rights reserved.
-Licensed under the MIT License." sh -c "\"$CISIVI\" --help | sed -n '7,9p'"
+expect "version" 0 "cisivi 1.1.0" "$CISIVI" --version
+expect "version, short" 0 "$("$CISIVI" --version)" "$CISIVI" -V
+expect "help banner" 0 "Cisivi v1.1.0, <https://lab.partoska.com/cisivi>
+Copyright (C) 2026 Fabrika Charvat s.r.o.
+Licensed under the MIT License." sh -c "\"$CISIVI\" --help | sed -n '8,10p'"
 
 echo
 echo "$COUNT tests, $FAILURES failed"

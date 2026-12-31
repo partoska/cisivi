@@ -2,7 +2,8 @@ Cisivi (cisivi)
 
 Installed files:
   bin\cisivi.exe                   The cisivi command-line tool.
-  lib\libcisivi.a                  The CSV library, with its pkg-config file.
+  lib\libcisivi.a                  The CSV library for MinGW-w64, with its
+                                   pkg-config file.
   include\cisivi.h                 The library headers.
 
 Quick start:

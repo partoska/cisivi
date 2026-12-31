@@ -1,6 +1,6 @@
 /*
  * Cisivi - Small, minimal CSV library and query tool.
- * Copyright (C) 2026 Fabrika Charvat s.r.o. All rights reserved.
+ * Copyright (C) 2026 Fabrika Charvat s.r.o.
  * Developed by Partoska Laboratory team, <https://lab.partoska.com>
  *
  * MIT License
@@ -169,14 +169,15 @@ typedef struct CSCOrder
 static CSVoid
 cscLogo (void)
 {
-  cscPrint ("      _     _       _\n"
+  cscPrint ("\n"
+            "      _     _       _\n"
             "  ___(_)___(_)_   _(_)\n"
             " / __| / __| \\ \\ / / |\n"
             "| (__| \\__ \\ |\\ V /| |\n"
             " \\___|_|___/_| \\_/ |_|\n"
             "\n"
             "Cisivi v" CS_VERSION ", <https://lab.partoska.com/cisivi>\n"
-            "Copyright (C) 2026 Fabrika Charvat s.r.o. All rights reserved.\n"
+            "Copyright (C) 2026 Fabrika Charvat s.r.o.\n"
             "Licensed under the MIT License.\n"
             "\n");
 }

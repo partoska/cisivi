@@ -1,5 +1,5 @@
 # Cisivi - Small, minimal CSV library and query tool.
-# Copyright (C) 2026 Fabrika Charvat s.r.o. All rights reserved.
+# Copyright (C) 2026 Fabrika Charvat s.r.o.
 # Developed by Partoska Laboratory team, <https://lab.partoska.com>
 #
 # MIT License
@@ -33,7 +33,7 @@
 # Project configuration.
 PROJECT = cisivi
 LIBRARY = cisivi
-VERSION = 1.0.2
+VERSION = 1.1.0
 PREFIX ?= /usr/local
 BINDIR ?= $(PREFIX)/bin
 LIBDIR ?= $(PREFIX)/lib
